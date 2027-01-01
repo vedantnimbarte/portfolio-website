@@ -159,11 +159,11 @@ const COVERS: Record<string, React.FC> = {
 };
 
 /** A project's drawing, or the top of its screenshot if it has no drawing. */
-export const Cover: React.FC<{ name: string }> = ({ name }) => {
+export const Cover: React.FC<{ name: string; large?: boolean }> = ({ name, large = false }) => {
   const Art = COVERS[name];
   const shot = find(name);
   return (
-    <div aria-hidden className="flex h-44 items-center justify-center overflow-hidden rounded-t-[calc(1rem-1px)] border-b border-line bg-deep">
+    <div aria-hidden className={`flex items-center justify-center overflow-hidden bg-deep ${large ? 'h-56 sm:h-96 sm:[&>div]:scale-150' : 'h-44 rounded-t-[calc(1rem-1px)] border-b border-line'}`}>
       {Art
         ? <div className="flex w-full justify-center px-5"><Art /></div>
         : shot && <img src={shot} alt="" loading="lazy" className="size-full object-cover object-top" />}

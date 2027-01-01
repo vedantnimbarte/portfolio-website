@@ -8,15 +8,39 @@ import { Process } from './sections/Process';
 import { Experience } from './sections/Experience';
 import { Services } from './sections/Services';
 import { Contact } from './sections/Contact';
+import { Testimonials } from './sections/Testimonials';
+import { ProjectPage } from './sections/ProjectPage';
+import { CASES } from './constants';
 import { PROJECTS } from './lib/projects';
+import { openSlug } from './lib/route';
 
 // Overlays aren't on the first screen, so they load in their own chunk.
 const ProjectModal = lazy(() => import('./components/ProjectModal').then((m) => ({ default: m.ProjectModal })));
 const ChatWidget = lazy(() => import('./components/Assistant').then((m) => ({ default: m.ChatWidget })));
 const CommandPalette = lazy(() => import('./components/Assistant').then((m) => ({ default: m.CommandPalette })));
 
+const Home: React.FC = () => {
+  // A link such as /#work arrives before React has drawn the section.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
+  return (
+    <>
+      <Hero />
+      <Work />
+      <Jarvis />
+      <Process />
+      <Experience />
+      <Testimonials />
+      <Services />
+    </>
+  );
+};
+
 const Page: React.FC = () => {
   const { project, dispatch } = useSite();
+  const study = CASES.find((c) => c.slug === openSlug());
 
   // Cmd-K / Ctrl-K opens the palette. preventDefault is not optional: Chrome
   // sends Ctrl-K to the address bar and Firefox opens quick-find.
@@ -43,12 +67,7 @@ const Page: React.FC = () => {
     <MotionConfig reducedMotion="user">
       <Nav />
       <main>
-        <Hero />
-        <Work />
-        <Jarvis />
-        <Process />
-        <Experience />
-        <Services />
+        {study ? <ProjectPage study={study} /> : <Home />}
         <Contact />
       </main>
 

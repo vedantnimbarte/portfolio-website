@@ -134,6 +134,7 @@ const projectEntries: KbEntry[] = PROJECTS.map((p) => ({
    ========================================================================= */
 
 const CONTACT_ACTIONS = [
+  ...(CONTACT.bookingUrl ? [{ kind: 'link' as const, label: 'Book a call', href: CONTACT.bookingUrl }] : []),
   { kind: 'copy' as const, label: 'Copy email', value: CONTACT.email },
   { kind: 'link' as const, label: 'LinkedIn', href: CONTACT.linkedin },
   { kind: 'link' as const, label: `GitHub ${CONTACT.githubHandle}`, href: CONTACT.github },

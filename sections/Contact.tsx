@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUp, Check, Copy, Download, Github, Linkedin } from 'lucide-react';
+import { ArrowUp, CalendarDays, Check, Copy, Download, Github, Linkedin } from 'lucide-react';
 import { CONTACT, HERO_DATA } from '../constants';
+import { Pill } from '../components/ui';
 import { goTo } from '../hooks/useSite';
 
 const useLocalTime = () => {
@@ -62,6 +63,12 @@ export const Contact: React.FC = () => {
           </a>
           <CopyEmail />
         </div>
+
+        {CONTACT.bookingUrl && (
+          <Pill href={CONTACT.bookingUrl} target="_blank" rel="noreferrer" className="mt-6">
+            <CalendarDays size={15} aria-hidden /> Book a call
+          </Pill>
+        )}
 
         <ul className="mt-6 flex flex-wrap gap-3">
           {CONTACT.resumeUrl && (

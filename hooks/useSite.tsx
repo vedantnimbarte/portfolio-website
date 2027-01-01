@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useMemo, useReducer } from 'react';
 import type { Answer, Message, SectionId } from '../types';
 import { KB, search } from '../lib/knowledge';
+import { homeHref } from '../lib/route';
 
 interface State {
   chat: boolean;
@@ -89,6 +90,9 @@ export const useSite = (): Ctx => {
 /** Scroll to a section. `scroll-behavior` in index.css decides smooth vs jump,
  *  so reduced motion is honoured without a second code path. */
 export const goTo = (id: SectionId) => {
-  document.getElementById(id)?.scrollIntoView();
+  const section = document.getElementById(id);
+  // On a project page most sections are on the home page.
+  if (!section) return window.location.assign(homeHref(id));
+  section.scrollIntoView();
   window.history.replaceState(null, '', id === 'home' ? window.location.pathname : `#${id}`);
 };

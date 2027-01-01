@@ -1,13 +1,13 @@
 # Vedant Nimbarte — portfolio
 
-One simple page on a deep navy ground: an intro with two charts, four main
-projects as picture cards that open in full,
+One main page on a deep navy ground: an intro with two charts, four main
+projects as picture cards that open in full and have their own pages,
 the rest in a grid, how they join into my own Jarvis, how I work from requirement to delivery, past roles, what I
 can help with, and contact details. A floating chat answers questions about the
 work, and Cmd-K / Ctrl-K opens a palette that jumps to any section or project.
 
-React 19 + Vite + TypeScript + Tailwind v4. No backend, no API keys, no runtime
-network calls.
+React 19 + Vite + TypeScript + Tailwind v4. No backend and no API keys. The only
+runtime call is Vercel's visitor count, on the live site.
 
 ## Develop
 
@@ -38,6 +38,12 @@ npm run preview
 - `hooks/useSite.tsx` - one reducer for chat, palette, transcript and the open
   project modal.
 - Design tokens live in `index.css` (`@theme`).
+
+- `sections/ProjectPage.tsx` - `/projects/<slug>`, one page per entry in `CASES`.
+  `vite.config.ts` writes its HTML, the sitemap and robots.txt after a build.
+- `TESTIMONIALS` and `CONTACT.bookingUrl` in `constants.ts` are empty for now. The
+  client quotes and the "Book a call" button show once they are filled in.
+- Visitor counts need Web Analytics turned on in the Vercel project.
 
 ## Data
 

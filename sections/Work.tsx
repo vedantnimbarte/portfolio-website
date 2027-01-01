@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { Project } from '../types';
 import { CASES, CONTACT } from '../constants';
 import { PROJECTS } from '../lib/projects';
+import { projectHref } from '../lib/route';
 import { Cover, LanguageStrip } from '../components/graphics';
 import { Pill, SectionHead } from '../components/ui';
 import { useSite } from '../hooks/useSite';
@@ -64,7 +65,9 @@ const Featured: React.FC<{ study: (typeof CASES)[number]; project: Project }> = 
       <p className="mt-1.5 t-body text-mute">{study.summary}</p>
       <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-4">
         <Links project={p} />
-        <span aria-hidden className="ml-auto inline-flex items-center gap-1 t-small text-mute">Details <Plus size={14} /></span>
+        <a href={projectHref(study.slug)} aria-label={`${study.title}: full page`} className="relative z-10 ml-auto inline-flex items-center gap-1 t-small text-mute transition-colors hover:text-ink">
+          Full page <ArrowRight size={14} aria-hidden />
+        </a>
       </div>
     </div>
   </li>

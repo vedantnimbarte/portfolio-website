@@ -5,7 +5,8 @@ export const HERO_DATA = {
   name: "Vedant Nimbarte",
   title: "Senior Full Stack Developer",
   subtitle: "Architecting scalable cloud systems, building AI-native tools, and shipping high-performance software from the browser to the metal.",
-  intro: "I build web applications, AI tools and cloud systems, from the first conversation about what you need to running it in production.",
+  headline: "I build AI tools that run on your own machine",
+  intro: "I'm a senior full stack developer. I build web applications, AI tools and cloud systems, from the first conversation about what you need to running it in production.",
   location: "Surat, Gujarat, India",
   email: "vedantnimbarteofficial@gmail.com",
   github: "https://github.com/vedantnimbarte",
@@ -20,9 +21,7 @@ export const EXPERIENCE_DATA: Experience[] = [
     highlights: [
       "Architected MERN applications supporting 10,000+ daily users with 99.9% uptime.",
       "Reduced API response time by 40% through optimized database indexing and caching strategies.",
-      "Integrated OpenAI API handling 50,000+ calls/month for generative features.",
-      "Improved code quality by 35% and reduced production bugs by 45% via strict CI/CD pipelines.",
-      "Delivered 15+ critical features per quarter while mentoring junior developers."
+      "Integrated OpenAI API handling 50,000+ calls/month for generative features."
     ]
   },
   {
@@ -33,8 +32,7 @@ export const EXPERIENCE_DATA: Experience[] = [
     highlights: [
       "Built a video processing microservice handling 1,000+ videos/day, reducing processing time by 60%.",
       "Engineered a Kafka-based messaging system processing 100,000+ messages/day with 99.5% uptime.",
-      "Led a remote team of 5 developers, delivering 8 client projects with 100% satisfaction rates.",
-      "Implemented comprehensive monitoring solutions for distributed systems."
+      "Led a remote team of 5 developers and delivered 8 client projects."
     ]
   },
   {
@@ -44,8 +42,7 @@ export const EXPERIENCE_DATA: Experience[] = [
     location: "Surat",
     highlights: [
       "Led a frontend team of 10, achieving 35% faster application load times.",
-      "Delivered 12+ projects for a user base exceeding 20,000.",
-      "Streamlined onboarding processes, reducing ramp-up time for junior devs by 40%."
+      "Delivered 12+ projects for a user base exceeding 20,000."
     ]
   },
   {
@@ -55,7 +52,6 @@ export const EXPERIENCE_DATA: Experience[] = [
     location: "Surat",
     highlights: [
       "Developed robust backends using SQL/NoSQL databases and ORM frameworks.",
-      "Conducted code reviews and debugging sessions to maintain code integrity.",
       "Collaborated directly with clients to translate requirements into technical specifications."
     ]
   }
@@ -103,12 +99,13 @@ export const CAPABILITIES: FeatureBlock[] = [
 ];
 
 // The featured projects in "My work": `summary` is on the card, the rest opens
-// with it. `name` matches
+// with it and on its own page, /projects/<slug>. `name` matches
 // data/projects.json. Every claim comes from the project's own README.
 export const CASES = [
   {
     name: "Wingman",
     title: "Wingman",
+    slug: "wingman",
     summary: 'A coding agent that can\'t say "done" until the code really works.',
     problem: "AI coding tools often say a task is done when the code doesn't even build.",
     built: "A coding agent for the terminal. It reads code through the language server and a local search index, and works with many AI providers.",
@@ -117,6 +114,7 @@ export const CASES = [
   {
     name: "kortex-memory",
     title: "Kortex",
+    slug: "kortex",
     summary: "One memory that all your AI coding agents share.",
     problem: "AI coding agents forget everything between sessions, and can't share what they learned with each other.",
     built: "A self-hosted memory that agents connect to through MCP, built on PostgreSQL with vector search.",
@@ -125,6 +123,7 @@ export const CASES = [
   {
     name: "Echo",
     title: "SayEcho",
+    slug: "sayecho",
     summary: "A voice keyboard: press a hotkey, speak, and the text appears.",
     problem: "Typing is slow, and many voice typing tools send your speech to someone else's server.",
     built: "A voice keyboard for the desktop. Press a hotkey, speak, and the text appears in whatever app you are using.",
@@ -133,6 +132,7 @@ export const CASES = [
   {
     name: "dlm",
     title: "DLM",
+    slug: "dlm",
     summary: "Runs AI models that are too big for your graphics card.",
     problem: "Large AI models need more graphics memory than most people's computers have.",
     built: "An engine in Rust that loads a model layer by layer, so it runs even when it doesn't fit in graphics memory.",
@@ -173,10 +173,14 @@ export const PROCESS = [
 ];
 
 export const WORKFLOW_TOOLS = [
-  { title: "Building with AI", text: "Claude Code for planning and writing code, Oprevia to run tasks from start to finish, and Wingman, my own coding agent." },
-  { title: "Code and checks", text: "Git and GitHub for every change, and GitHub Actions to run the tests automatically." },
-  { title: "Running it", text: "Docker so it runs the same everywhere, Neon for PostgreSQL databases, and Vercel for websites." },
+  { title: "Building with AI", text: "Claude Code, plus my own Oprevia and Wingman." },
+  { title: "Code and checks", text: "Git, GitHub and GitHub Actions, which run the tests." },
+  { title: "Running it", text: "Docker, Neon for PostgreSQL, and Vercel for websites." },
 ];
+
+// Real quotes only, used with the person's permission. The section stays hidden
+// while this is empty. `role` is their job and company.
+export const TESTIMONIALS: { quote: string; name: string; role: string }[] = [];
 
 // Narrative, indexed by lib/knowledge.ts for the assistant.
 export const ABOUT_PARAGRAPHS: string[] = [
@@ -196,4 +200,6 @@ export const CONTACT = {
   location: "Surat, Gujarat, India",
   timeZone: "Asia/Kolkata",
   resumeUrl: null as string | null,
+  /** A Cal.com or Calendly link. The "Book a call" buttons show once it is set. */
+  bookingUrl: null as string | null,
 };
