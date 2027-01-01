@@ -1,7 +1,8 @@
 # Vedant Nimbarte — portfolio
 
-One simple page on a deep navy ground: an intro, four projects told in full and
-the rest in a grid, how I work from requirement to delivery, past roles, what I
+One simple page on a deep navy ground: an intro with two charts, four main
+projects as picture cards that open in full,
+the rest in a grid, how they join into my own Jarvis, how I work from requirement to delivery, past roles, what I
 can help with, and contact details. A floating chat answers questions about the
 work, and Cmd-K / Ctrl-K opens a palette that jumps to any section or project.
 
@@ -19,12 +20,14 @@ npm run preview
 
 ## How it is put together
 
-- `sections/` - the page, top to bottom: `Hero` (nav and intro), `Work`,
+- `sections/` - the page, top to bottom: `Hero` (nav and intro), `Work`, `Jarvis`,
   `Process`, `Experience`, `Services`, `Contact`.
 - `constants.ts` - all the writing: case studies (`CASES`), the steps
   (`PROCESS`), tools, roles and contact details.
 - `components/Screenshot.tsx` - drop a picture at
   `assets/projects/<repo name>.png` (or jpg/webp) and that project shows it.
+- `components/graphics.tsx` - the charts and the project drawings. The charts are
+  built from `data/`, so they update with it.
 - `components/TechIcon.tsx` - brand marks from Simple Icons, with Lucide
   fallbacks for AWS and non-brand skills.
 - `components/Assistant.tsx` - the floating chat and the command palette.
@@ -46,7 +49,8 @@ npm run fetch:projects      # needs the gh CLI, authenticated
 ```
 
 `data/github.json` (all-time commit and pull request totals across public repos,
-plus achievements and contributions, which the page no longer shows) and the badge
+the contribution calendar behind the activity chart, and achievements, which the
+page no longer shows) and the badge
 images in `assets/github/` come from the public GitHub profile. Achievements have no API, so the script reads
 the profile page; the totals come from the search API:
 

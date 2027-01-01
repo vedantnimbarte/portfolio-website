@@ -102,12 +102,14 @@ export const CAPABILITIES: FeatureBlock[] = [
   }
 ];
 
-// The projects told in full at the top of "My work". `name` matches
+// The featured projects in "My work": `summary` is on the card, the rest opens
+// with it. `name` matches
 // data/projects.json. Every claim comes from the project's own README.
 export const CASES = [
   {
     name: "Wingman",
     title: "Wingman",
+    summary: 'A coding agent that can\'t say "done" until the code really works.',
     problem: "AI coding tools often say a task is done when the code doesn't even build.",
     built: "A coding agent for the terminal. It reads code through the language server and a local search index, and works with many AI providers.",
     decision: "It can't call a task done until the build, the affected tests and the code checks pass.",
@@ -115,6 +117,7 @@ export const CASES = [
   {
     name: "kortex-memory",
     title: "Kortex",
+    summary: "One memory that all your AI coding agents share.",
     problem: "AI coding agents forget everything between sessions, and can't share what they learned with each other.",
     built: "A self-hosted memory that agents connect to through MCP, built on PostgreSQL with vector search.",
     decision: "Each customer's data stays separate, and a custom check on every code change enforces it. When two memories disagree, Kortex shows both and never picks one silently.",
@@ -122,6 +125,7 @@ export const CASES = [
   {
     name: "Echo",
     title: "SayEcho",
+    summary: "A voice keyboard: press a hotkey, speak, and the text appears.",
     problem: "Typing is slow, and many voice typing tools send your speech to someone else's server.",
     built: "A voice keyboard for the desktop. Press a hotkey, speak, and the text appears in whatever app you are using.",
     decision: "Speech can be transcribed on your own computer. The cloud is a choice, not a requirement.",
@@ -129,11 +133,34 @@ export const CASES = [
   {
     name: "dlm",
     title: "DLM",
+    summary: "Runs AI models that are too big for your graphics card.",
     problem: "Large AI models need more graphics memory than most people's computers have.",
     built: "An engine in Rust that loads a model layer by layer, so it runs even when it doesn't fit in graphics memory.",
     decision: "Loading this way is slow, and the documentation says so. For models that do fit, compressing them took a 1.5B model on a 4 GB card from 21–27 to 79–87 tokens per second.",
   },
 ];
+
+// Shown as "My own Jarvis". Keep `parts` honest: a part is "Built" when it works
+// on its own, and `status` says how far connecting them is.
+export const JARVIS = {
+  intro: "I'm joining my projects into one assistant that handles the whole job. I ask once, it does the work, and it only comes back when it needs me.",
+  steps: [
+    { title: "I ask", text: "\u201CAdd dark mode to my app.\u201D I say it out loud, and the assistant listens and answers.", by: "IRA" },
+    { title: "It remembers", text: "It looks up what I decided before, so I don't have to explain the project again.", by: "Kortex" },
+    { title: "It does the work", text: "It makes a plan and writes the code, away from the live version.", by: "Oprevia and Wingman" },
+    { title: "It checks itself", text: "The tests run and a fresh AI session reviews the change. Then it opens a pull request.", by: "Oprevia" },
+    { title: "It tells me", text: "It speaks up when something is ready to approve. Until then, I don't have to watch.", by: "Sentinel" },
+  ],
+  status: "The parts exist on their own. I'm connecting them now, starting with voice and memory.",
+  parts: [
+    { name: "IRA", job: "listens and talks", state: "Built" },
+    { name: "Kortex", job: "remembers", state: "Built" },
+    { name: "Wingman", job: "writes code", state: "Built" },
+    { name: "Oprevia", job: "runs a task from plan to pull request", state: "Built" },
+    { name: "Sentinel", job: "decides when to speak up", state: "Early" },
+    { name: "Connectors", job: "reaches other apps, GitHub first", state: "Early" },
+  ],
+};
 
 // Shown as "How I work", in order.
 export const PROCESS = [

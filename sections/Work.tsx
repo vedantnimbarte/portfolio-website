@@ -1,9 +1,9 @@
-import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowUpRight, Plus } from 'lucide-react';
 import type { Project } from '../types';
 import { CASES, CONTACT } from '../constants';
-import { CATEGORY, PROJECTS } from '../lib/projects';
-import { Screenshot } from '../components/Screenshot';
+import { PROJECTS } from '../lib/projects';
+import { Cover, LanguageStrip } from '../components/graphics';
 import { Pill, SectionHead } from '../components/ui';
 import { useSite } from '../hooks/useSite';
 
@@ -35,77 +35,95 @@ const Links: React.FC<{ project: Project }> = ({ project: p }) => (
   </>
 );
 
-/* A few projects told properly: the problem, the answer and one decision. */
-const Case: React.FC<{ study: (typeof CASES)[number]; project: Project }> = ({ study, project: p }) => (
-  <article aria-labelledby={`case-${p.name}`} className="grid gap-x-12 gap-y-6 border-t border-line py-10 md:grid-cols-[15rem_minmax(0,1fr)]">
-    <div>
-      <h3 id={`case-${p.name}`} className="text-2xl font-bold tracking-tight">{study.title}</h3>
-      <p className="mt-1 t-small text-mute">{languages(p)}</p>
-      <div className="mt-4 flex gap-5"><Links project={p} /></div>
-    </div>
-    <div>
-      <dl className="grid gap-6 lg:grid-cols-3">
-        {([['The problem', study.problem], ['What I built', study.built], ['A key decision', study.decision]] as const).map(([label, text]) => (
-          <div key={label}>
-            <dt className="t-small font-semibold">{label}</dt>
-            <dd className="mt-1.5 t-body text-mute">{text}</dd>
-          </div>
-        ))}
-      </dl>
-      <Screenshot name={p.name} title={study.title} className="mt-8 w-full rounded-xl border border-line" />
-    </div>
-  </article>
-);
+const cardBox =
+  'card relative flex flex-col transition-colors hover:border-mute has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-4 has-[button:focus-visible]:outline-sun';
 
-const Card: React.FC<{ project: Project }> = ({ project: p }) => {
+/** The button covers the whole card; the links sit above it. */
+const OpenButton: React.FC<{ name: string; className: string; children: React.ReactNode }> = ({ name, className, children }) => {
   const { dispatch } = useSite();
   return (
-    <li
-      data-project={p.name}
-      className="card relative flex flex-col p-6 transition-colors hover:border-mute has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-4 has-[button:focus-visible]:outline-sun"
+    <button
+      type="button"
+      onClick={() => dispatch({ type: 'OPEN_PROJECT', name })}
+      className={`text-left font-bold tracking-tight after:absolute after:inset-0 after:rounded-[1rem] focus-visible:outline-none ${className}`}
     >
-      <p className="text-xs text-mute">{CATEGORY[p.category]}</p>
-      {/* The button covers the whole card; the links sit above it. */}
-      <h4 className="mt-2">
-        <button
-          type="button"
-          onClick={() => dispatch({ type: 'OPEN_PROJECT', name: p.name })}
-          className="text-left text-lg font-bold tracking-tight after:absolute after:inset-0 after:rounded-[1rem] focus-visible:outline-none"
-        >
-          {p.title}
-        </button>
-      </h4>
-      <p className="mt-2 line-clamp-3 t-small text-mute">{p.description}</p>
-      <p className="mt-4 t-small">{languages(p)}</p>
-      <div className="mt-auto flex gap-5 pt-5"><Links project={p} /></div>
-    </li>
+      {children}
+    </button>
   );
 };
 
+/* The main projects: a picture and one line. The full story opens on click. */
+const Featured: React.FC<{ study: (typeof CASES)[number]; project: Project }> = ({ study, project: p }) => (
+  <li data-project={p.name} className={cardBox}>
+    <Cover name={p.name} />
+    <div className="flex flex-1 flex-col p-5">
+      <div className="flex items-baseline justify-between gap-4">
+        <h3><OpenButton name={p.name} className="text-xl">{study.title}</OpenButton></h3>
+        <p className="t-small text-mute">{languages(p)}</p>
+      </div>
+      <p className="mt-1.5 t-body text-mute">{study.summary}</p>
+      <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-4">
+        <Links project={p} />
+        <span aria-hidden className="ml-auto inline-flex items-center gap-1 t-small text-mute">Details <Plus size={14} /></span>
+      </div>
+    </div>
+  </li>
+);
+
+const Card: React.FC<{ project: Project }> = ({ project: p }) => (
+  <li data-project={p.name} className={`${cardBox} p-5`}>
+    <h4><OpenButton name={p.name} className="text-base">{p.title}</OpenButton></h4>
+    <p className="mt-1 line-clamp-2 t-small text-mute">{p.description}</p>
+    <div className="mt-auto pt-4">
+      <LanguageStrip languages={p.languages} />
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span className="mr-auto t-small text-mute">{languages(p)}</span>
+        <Links project={p} />
+      </div>
+    </div>
+  </li>
+);
+
 const TOLD = new Set(CASES.map((c) => c.name));
 
-export const Work: React.FC = () => (
+const MORE = PROJECTS.filter((p) => !TOLD.has(p.name));
+const FIRST = 6;
+
+export const Work: React.FC = () => {
+  const [all, setAll] = useState(false);
+  return (
   <section id="work" aria-labelledby="work-title" className="shell py-section">
     <SectionHead id="work-title" title="My work">
-      Products and tools I have built myself.
+      Products and tools I have built myself. Open any of them for the full story.
     </SectionHead>
 
-    <div className="mt-12">
+    <ul className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
       {CASES.map((study) => {
         const project = PROJECTS.find((p) => p.name === study.name);
-        return project && <Case key={study.name} study={study} project={project} />;
+        return project && <Featured key={study.name} study={study} project={project} />;
       })}
-    </div>
+    </ul>
 
-    <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-10">
+    <div className="mt-12 flex flex-wrap items-end justify-between gap-4">
       <div>
         <h3 className="text-2xl font-bold tracking-tight">More projects</h3>
-        <p className="mt-1 t-small text-mute">The one I worked on last comes first. Open one for the details.</p>
+        <p className="mt-1 t-small text-mute">The one I worked on last comes first.</p>
       </div>
       <Pill href={CONTACT.github} target="_blank" rel="noreferrer" quiet>More on GitHub</Pill>
     </div>
-    <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {PROJECTS.filter((p) => !TOLD.has(p.name)).map((p) => <Card key={p.name} project={p} />)}
+    <ul className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {MORE.slice(0, all ? undefined : FIRST).map((p) => <Card key={p.name} project={p} />)}
     </ul>
+    {MORE.length > FIRST && (
+      <button
+        type="button"
+        aria-expanded={all}
+        onClick={() => setAll(!all)}
+        className="mx-auto mt-6 flex items-center rounded-full border border-line px-5 py-2.5 t-small font-semibold transition-colors hover:border-ink"
+      >
+        {all ? 'Show fewer' : `Show all ${MORE.length}`}
+      </button>
+    )}
   </section>
-);
+  );
+};

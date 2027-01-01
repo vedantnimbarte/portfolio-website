@@ -50,7 +50,49 @@ const ROLES = EXPERIENCE_DATA.map((job) => {
   };
 });
 
-const CAREER = Math.max(...ROLES.map((r) => r.end)) - Math.min(...ROLES.map((r) => r.start));
+const START = Math.min(...ROLES.map((r) => r.start));
+const END = Math.max(...ROLES.map((r) => r.end));
+const CAREER = END - START;
+const at = (month: number) => `${((month - START) / CAREER) * 100}%`;
+const YEAR_MARKS = Array.from({ length: Math.ceil(END / 12) - Math.ceil(START / 12) }, (_, i) => Math.ceil(START / 12) + i)
+  // No room for a label at the very end.
+  .filter((y) => (y * 12 - START) / CAREER < 0.9);
+
+/* The roles to scale, oldest first. Each bar jumps to its role below. */
+const Timeline: React.FC = () => (
+  <div className="relative mt-10 pb-7">
+    {YEAR_MARKS.map((y) => (
+      <span key={y} aria-hidden className="absolute inset-y-0 border-l border-line" style={{ left: at(y * 12) }}>
+        <span className="absolute bottom-0 left-1.5 text-xs tabular-nums text-mute">{y}</span>
+      </span>
+    ))}
+    <ol className="relative space-y-2.5 py-1">
+      {[...ROLES].reverse().map((r) => {
+        // A bar that starts late has its name on the left, where there is room.
+        const late = (r.start - START) / CAREER > 0.4;
+        return (
+          <li key={r.id} className="flex h-9 items-center" style={late ? { paddingRight: `calc(100% - ${at(r.end)})`, justifyContent: 'flex-end' } : { paddingLeft: at(r.start) }}>
+            <a
+              href={`#${r.id}`}
+              className={`group flex min-w-0 items-center gap-3 t-small ${late ? 'flex-row-reverse text-right' : ''}`}
+              style={{ width: late ? '100%' : undefined, flexGrow: 1 }}
+            >
+              <span
+                aria-hidden
+                className={`h-4 shrink-0 rounded transition-colors group-hover:bg-sun ${r.current ? 'bg-blue' : 'bg-[#3d5a94]'}`}
+                style={{ width: `${(r.months / (late ? r.end - START : END - r.start)) * 100}%` }}
+              />
+              <span className="bg-navy px-1 leading-tight">
+                <span className="font-semibold">{r.company}</span>{' '}
+                <span className="whitespace-nowrap text-mute">{duration(r.months)}</span>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+);
 
 export const Experience: React.FC = () => (
   <section id="experience" aria-labelledby="exp-title" className="shell py-section">
@@ -58,7 +100,9 @@ export const Experience: React.FC = () => (
       {duration(CAREER)} across {ROLES.length} roles.
     </SectionHead>
 
-    <ol className="mt-12">
+    <Timeline />
+
+    <ol className="mt-10">
       {ROLES.map((r) => (
         <li key={r.id} id={r.id} className="grid scroll-mt-24 gap-x-12 gap-y-4 border-t border-line py-8 md:grid-cols-[15rem_minmax(0,1fr)]">
           <div>

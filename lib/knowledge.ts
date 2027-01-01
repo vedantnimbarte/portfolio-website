@@ -1,7 +1,7 @@
 import type { Answer, KbEntry } from '../types';
 import {
   ABOUT_PARAGRAPHS, CAPABILITIES, CONTACT, EXPERIENCE_DATA,
-  HERO_DATA, PROCESS, SKILLS_DATA, STATS, WORKFLOW_TOOLS,
+  HERO_DATA, JARVIS, PROCESS, SKILLS_DATA, STATS, WORKFLOW_TOOLS,
 } from '../constants';
 import { PROJECTS } from './projects';
 import { relativeTime } from './format';
@@ -66,6 +66,16 @@ const processEntries: KbEntry[] = [
     body: WORKFLOW_TOOLS.map((t) => `${t.title}: ${t.text}`).join(' '),
     aliases: ['tools', 'workflow', 'claude', 'oprevia', 'setup'],
     actions: [{ kind: 'section', label: 'See how he works', section: 'process' }],
+  },
+];
+
+const jarvisEntries: KbEntry[] = [
+  {
+    id: 'jarvis/overview',
+    cite: '→ jarvis',
+    body: `Vedant is joining his projects into one assistant: ${JARVIS.parts.map((p) => `${p.name} ${p.job}`).join(', ')}. You ask once, it does the work, and it comes back when it needs you. The parts exist on their own, and he is connecting them now.`,
+    aliases: ['jarvis', 'assistant', 'automation', 'automate', 'automated', 'sentinel', 'connectors'],
+    actions: [{ kind: 'section', label: 'See how it works', section: 'jarvis' }],
   },
 ];
 
@@ -183,7 +193,7 @@ const FALLBACK: KbEntry = {
 };
 
 export const KB: KbEntry[] = [
-  ...identityEntries, ...processEntries, ...capabilityEntries, ...experienceEntries,
+  ...identityEntries, ...processEntries, ...jarvisEntries, ...capabilityEntries, ...experienceEntries,
   ...skillEntries, ...projectEntries, ...intentEntries,
 ];
 
@@ -328,6 +338,7 @@ if (import.meta.env.DEV) {
   expect('kortex → repo', search('kortex').entries.some((e) => e.id.startsWith('project/')));
   expect('cloudairy → exp', search('where does he work now').entries.some((e) => e.id === 'exp/cloudairy'));
   expect('process', search('what is his process').entries[0].id === 'process/steps');
+  expect('jarvis', search('what is jarvis').entries[0].id === 'jarvis/overview');
   expect('nonsense → miss', search('qwertyuiop zxcvbn').hit === false);
   // The topic word must beat the framing word, or this query returns the job
   // list with no Rust in it.

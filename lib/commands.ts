@@ -1,5 +1,5 @@
 import {
-  Boxes, Briefcase, Download, HelpCircle, Home, Layers, ListChecks, Mail, Send, Terminal, Wrench,
+  Bot, Boxes, Briefcase, Download, HelpCircle, Home, Layers, ListChecks, Mail, Send, Terminal, Wrench,
 } from 'lucide-react';
 import type { Command, SectionId } from '../types';
 import { PROJECTS } from './projects';
@@ -16,6 +16,7 @@ export interface SiteCommand extends Command {
 const sectionCommands: SiteCommand[] = [
   { id: 'cmd/home', group: 'section', label: 'Intro', hint: 'top of page', icon: Home, keywords: ['about', 'bio', 'home', 'top'], run: { kind: 'section', section: 'home' } },
   { id: 'cmd/work', group: 'section', label: 'Projects', hint: `${PROJECTS.length} projects`, icon: Boxes, keywords: ['work', 'repos', 'github', 'code'], run: { kind: 'section', section: 'work' } },
+  { id: 'cmd/jarvis', group: 'section', label: 'My own Jarvis', hint: 'my projects as one assistant', icon: Bot, keywords: ['assistant', 'automation', 'ai', 'sentinel', 'connectors'], run: { kind: 'section', section: 'jarvis' } },
   { id: 'cmd/process', group: 'section', label: 'How I work', hint: 'from idea to delivery', icon: ListChecks, keywords: ['process', 'steps', 'workflow', 'method'], run: { kind: 'section', section: 'process' } },
   { id: 'cmd/experience', group: 'section', label: 'Experience', hint: 'past roles', icon: Briefcase, keywords: ['jobs', 'career', 'work history'], run: { kind: 'section', section: 'experience' } },
   { id: 'cmd/services', group: 'section', label: 'What I can help with', hint: 'services', icon: Wrench, keywords: ['capabilities', 'offer', 'help'], run: { kind: 'section', section: 'services' } },

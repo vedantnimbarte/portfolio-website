@@ -5,6 +5,7 @@ import type { SectionId } from '../types';
 import { EXPERIENCE_DATA, HERO_DATA, STATS, YEARS } from '../constants';
 import github from '../data/github.json';
 import portrait from '../assets/profile.jpg';
+import { ActivityMap, LanguageBars } from '../components/graphics';
 import { Pill } from '../components/ui';
 import { EASE } from '../components/motion';
 import { goTo, useSite } from '../hooks/useSite';
@@ -13,6 +14,7 @@ const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigat
 
 const LINKS: { id: SectionId; label: string }[] = [
   { id: 'work', label: 'Work' },
+  { id: 'jarvis', label: 'Jarvis' },
   { id: 'process', label: 'How I work' },
   { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
@@ -133,5 +135,10 @@ export const Hero: React.FC = () => (
         </div>
       ))}
     </dl>
+
+    <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <ActivityMap />
+      <LanguageBars />
+    </div>
   </section>
 );

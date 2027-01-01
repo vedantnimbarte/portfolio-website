@@ -2,8 +2,10 @@ import React, { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ExternalLink, Github, X } from 'lucide-react';
 import type { Project } from '../types';
+import { CASES } from '../constants';
 import { CATEGORY, PROJECTS } from '../lib/projects';
 import { relativeTime } from '../lib/format';
+import { LanguageStrip } from './graphics';
 import { Screenshot } from './Screenshot';
 import { Pill } from './ui';
 import { EASE } from './motion';
@@ -23,13 +25,24 @@ const stats = (p: Project) =>
 
 const Page: React.FC<{ p: Project }> = ({ p }) => {
   const langNames = new Set(p.languages.map((l) => l.name.toLowerCase()));
+  const study = CASES.find((c) => c.name === p.name);
   const topics = p.topics.filter((t) => !langNames.has(t.toLowerCase()));
 
   return (
     <div className="px-6 pb-8 pt-7 sm:px-10">
       <p className="t-small text-mute">{CATEGORY[p.category]}</p>
       <h2 id="project-modal-title" className="mt-1 pr-12 t-h2">{p.title}</h2>
-      <p className="mt-4 max-w-[65ch] t-body text-mute text-pretty">{p.description}</p>
+      <p className="mt-4 max-w-[65ch] t-body text-mute text-pretty">{study?.summary ?? p.description}</p>
+      {study && (
+        <dl className="mt-6 grid gap-5 sm:grid-cols-3">
+          {([['The problem', study.problem], ['What I built', study.built], ['A key decision', study.decision]] as const).map(([label, text]) => (
+            <div key={label}>
+              <dt className="t-small font-semibold">{label}</dt>
+              <dd className="mt-1 t-small text-mute">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       <Screenshot name={p.name} title={p.title} className="mt-6 w-full rounded-xl border border-line" />
 
       <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-5 border-y border-line py-5">
@@ -42,7 +55,8 @@ const Page: React.FC<{ p: Project }> = ({ p }) => {
       </dl>
 
       <h3 className="mt-6 t-small font-semibold">Languages</h3>
-      <p className="mt-1 t-small text-mute">{p.languages.map((l) => `${l.name} ${l.percent}%`).join(', ')}</p>
+      <div className="mt-2.5"><LanguageStrip languages={p.languages} /></div>
+      <p className="mt-2 t-small text-mute">{p.languages.map((l) => `${l.name} ${l.percent}%`).join(', ')}</p>
       {topics.length > 0 && (
         <>
           <h3 className="mt-5 t-small font-semibold">Topics</h3>

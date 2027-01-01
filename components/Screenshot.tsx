@@ -8,7 +8,7 @@ const SHOTS = import.meta.glob<string>('../assets/projects/*.{png,jpg,webp}', {
   import: 'default',
 });
 
-const find = (name: string) =>
+export const find = (name: string) =>
   Object.entries(SHOTS).find(([path]) => path.split('/').pop()!.replace(/\.\w+$/, '') === name)?.[1];
 
 export const Screenshot: React.FC<{ name: string; title: string; className?: string }> = ({

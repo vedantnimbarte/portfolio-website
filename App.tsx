@@ -3,6 +3,7 @@ import { MotionConfig } from 'framer-motion';
 import { SiteProvider, useSite } from './hooks/useSite';
 import { Hero, Nav } from './sections/Hero';
 import { Work } from './sections/Work';
+import { Jarvis } from './sections/Jarvis';
 import { Process } from './sections/Process';
 import { Experience } from './sections/Experience';
 import { Services } from './sections/Services';
@@ -44,6 +45,7 @@ const Page: React.FC = () => {
       <main>
         <Hero />
         <Work />
+        <Jarvis />
         <Process />
         <Experience />
         <Services />
