@@ -14,9 +14,8 @@ import portrait from '../assets/profile.jpg';
 const chip =
   'flex items-center gap-1.5 rounded-full border border-line bg-deep/60 px-3 py-1.5 text-xs text-mute transition-colors hover:border-ink hover:text-ink';
 
-// Shared surface for the floating panels: glass over the page, one radius.
-const glass =
-  'rounded-[1.5rem] border border-white/10 bg-navy/85 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl';
+// Shared surface for the floating panels.
+const surface = 'rounded-2xl border border-line bg-navy shadow-2xl shadow-black/50';
 
 const SPRING = { type: 'spring', stiffness: 420, damping: 34 } as const;
 
@@ -133,7 +132,7 @@ export const ChatWidget: React.FC = () => {
             exit={{ opacity: 0, y: 16, scale: 0.95, transition: { duration: 0.15 } }}
             transition={SPRING}
             onKeyDown={(e) => e.key === 'Escape' && close()}
-            className={`fixed bottom-24 right-4 z-[150] flex h-[min(560px,calc(100dvh-8rem))] w-[min(390px,calc(100vw-2rem))] origin-bottom-right flex-col overflow-hidden sm:right-6 ${glass}`}
+            className={`fixed bottom-24 right-4 z-[150] flex h-[min(560px,calc(100dvh-8rem))] w-[min(390px,calc(100vw-2rem))] origin-bottom-right flex-col overflow-hidden sm:right-6 ${surface}`}
           >
             <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
               <img src={portrait} alt="" className="size-10 rounded-full object-cover ring-2 ring-sun/80" />
@@ -211,7 +210,7 @@ export const ChatWidget: React.FC = () => {
         type="button"
         aria-expanded={chat}
         onClick={() => dispatch({ type: 'CHAT', open: !chat })}
-        className="fixed bottom-5 right-4 z-[150] flex items-center gap-2 rounded-full bg-blue py-3 pl-3.5 pr-3.5 font-semibold shadow-[0_12px_30px_-8px_rgba(20,110,245,0.8)] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#2a7dff] sm:right-6 sm:pr-5"
+        className="fixed bottom-5 right-4 z-[150] flex items-center gap-2 rounded-full bg-blue py-3 pl-3.5 pr-3.5 font-semibold transition-colors hover:bg-[#2a7dff] sm:right-6 sm:pr-5"
       >
         <span className="relative grid size-5 place-items-center">
           <AnimatePresence initial={false} mode="popLayout">
@@ -327,7 +326,7 @@ export const CommandPalette: React.FC = () => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
-          className="fixed inset-0 z-[250] flex items-start justify-center bg-deep/75 p-4 pt-[14vh] backdrop-blur-md"
+          className="fixed inset-0 z-[250] flex items-start justify-center bg-deep/85 p-4 pt-[14vh]"
           onMouseDown={(e) => e.target === e.currentTarget && close()}
         >
           <motion.div
@@ -338,7 +337,7 @@ export const CommandPalette: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.97, transition: { duration: 0.12 } }}
             transition={SPRING}
-            className={`w-full max-w-xl overflow-hidden ${glass}`}
+            className={`w-full max-w-xl overflow-hidden ${surface}`}
           >
             <div className="flex items-center gap-3 border-b border-white/10 px-5">
               <Search size={17} className="text-mute" aria-hidden />

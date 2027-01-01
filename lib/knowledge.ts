@@ -1,12 +1,11 @@
-import type { Answer, KbEntry, Project } from '../types';
+import type { Answer, KbEntry } from '../types';
 import {
   ABOUT_PARAGRAPHS, CAPABILITIES, CONTACT, EXPERIENCE_DATA,
-  HERO_DATA, SKILLS_DATA, STATS,
+  HERO_DATA, PROCESS, SKILLS_DATA, STATS, WORKFLOW_TOOLS,
 } from '../constants';
-import projectsData from '../data/projects.json';
+import { PROJECTS } from './projects';
 import { relativeTime } from './format';
 
-const PROJECTS = projectsData as Project[];
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /* ===========================================================================
@@ -16,7 +15,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 export const RECORD = {
   repos: PROJECTS.length,
   stars: PROJECTS.reduce((n, p) => n + p.stars, 0),
-  lastPush: PROJECTS.reduce((a, b) => (a.updatedAt > b.updatedAt ? a : b)),
+  lastPush: PROJECTS.reduce((a, b) => (a.pushedAt > b.pushedAt ? a : b)),
   posts: EXPERIENCE_DATA.length,
   domains: SKILLS_DATA.length,
   since: EXPERIENCE_DATA[EXPERIENCE_DATA.length - 1].period.match(/\d{4}/)?.[0] ?? '2021',
@@ -47,9 +46,26 @@ const identityEntries: KbEntry[] = [
   {
     id: 'record/scale',
     cite: `→ record/${slug(RECORD.employer)} · production systems, not this page`,
-    body: `Measured on production systems at ${RECORD.employer}: ${STATS.map((s) => `${s.value} ${s.label.toLowerCase()}`).join(', ')}. Public code: ${RECORD.repos} repositories, ${RECORD.stars} stars, last push ${relativeTime(RECORD.lastPush.updatedAt)}.`,
+    body: `Measured on production systems at ${RECORD.employer}: ${STATS.map((s) => `${s.value} ${s.label.toLowerCase()}`).join(', ')}. His own work: ${RECORD.repos} projects, ${RECORD.stars} stars, last push ${relativeTime(RECORD.lastPush.pushedAt)}.`,
     aliases: ['scale', 'metrics', 'numbers', 'stats', 'uptime', 'users', 'traffic', 'impact', 'throughput', 'stars', 'repos'],
     actions: [{ kind: 'section', label: 'See projects', section: 'work' }],
+  },
+];
+
+const processEntries: KbEntry[] = [
+  {
+    id: 'process/steps',
+    cite: '→ process',
+    body: `He works in ${PROCESS.length} steps. ${PROCESS.map((s, i) => `${i + 1}. ${s.title}.`).join(' ')}`,
+    aliases: ['process', 'steps', 'workflow', 'method', 'approach', 'plan', 'requirement', 'research', 'work', 'works', 'deliver'],
+    actions: [{ kind: 'section', label: 'See how he works', section: 'process' }],
+  },
+  {
+    id: 'process/tools',
+    cite: '→ process/tools',
+    body: WORKFLOW_TOOLS.map((t) => `${t.title}: ${t.text}`).join(' '),
+    aliases: ['tools', 'workflow', 'claude', 'oprevia', 'setup'],
+    actions: [{ kind: 'section', label: 'See how he works', section: 'process' }],
   },
 ];
 
@@ -87,7 +103,7 @@ const skillEntries: KbEntry[] = SKILLS_DATA.map((s) => ({
 
 const projectEntries: KbEntry[] = PROJECTS.map((p) => ({
   id: `project/${slug(p.name)}`,
-  cite: `→ work/${slug(p.name)} · ${p.language ?? 'multi'} · ${p.stars}★ · updated ${relativeTime(p.updatedAt)}`,
+  cite: `→ work/${slug(p.name)} · ${p.language ?? 'multi'} · ${p.stars}★ · updated ${relativeTime(p.pushedAt)}`,
   body: `${p.title} — ${p.description}`,
   aliases: [
     p.name.toLowerCase(),
@@ -98,7 +114,7 @@ const projectEntries: KbEntry[] = PROJECTS.map((p) => ({
   ],
   actions: [
     { kind: 'project', label: `Open ${p.title}`, name: p.name },
-    { kind: 'link', label: 'GitHub', href: p.githubUrl },
+    ...(p.private ? [] : [{ kind: 'link' as const, label: 'GitHub', href: p.githubUrl }]),
   ],
 }));
 
@@ -117,7 +133,7 @@ const intentEntries: KbEntry[] = [
   {
     id: 'intent/greeting',
     cite: '→ assistant/ready',
-    body: `Hi. I answer questions about Vedant's work from what's on this page: ${RECORD.posts} roles, ${RECORD.domains} skill areas and ${RECORD.repos} repositories. Ask anything, or pick a prompt below.`,
+    body: `Hi. I answer questions about Vedant's work from what's on this page: ${RECORD.posts} roles, ${RECORD.domains} skill areas and ${RECORD.repos} projects. Ask anything, or pick a prompt below.`,
     aliases: ['hello', 'hi', 'hey', 'greetings', 'yo'],
     weight: 1.15,
   },
@@ -152,7 +168,7 @@ const intentEntries: KbEntry[] = [
   {
     id: 'intent/help',
     cite: '→ assistant/index',
-    body: `I cover his background, experience (${RECORD.posts} roles since ${RECORD.since}), stack (${RECORD.domains} areas), projects (${RECORD.repos} repositories) and contact details. Ask in plain language, like "rust work", "is he available" or "what has he built with AI".`,
+    body: `I cover his background, experience (${RECORD.posts} roles since ${RECORD.since}), stack (${RECORD.domains} areas), ${RECORD.repos} projects, how he works and contact details. Ask in plain language, like "rust work", "is he available" or "what has he built with AI".`,
     aliases: ['help', 'commands', 'usage', 'index', 'topics', 'ask'],
     weight: 1.15,
   },
@@ -167,7 +183,7 @@ const FALLBACK: KbEntry = {
 };
 
 export const KB: KbEntry[] = [
-  ...identityEntries, ...capabilityEntries, ...experienceEntries,
+  ...identityEntries, ...processEntries, ...capabilityEntries, ...experienceEntries,
   ...skillEntries, ...projectEntries, ...intentEntries,
 ];
 
@@ -286,8 +302,8 @@ export const search = (query: string): Answer => {
       ...kept.filter((e) => !e.id.startsWith('project/')).slice(0, MAX - 1),
       {
         id: 'project/group',
-        cite: `→ work · ${titles.length} of ${RECORD.repos} repositories`,
-        body: `${titles.length} matching repositories: ${shown.join(', ')}${
+        cite: `→ work · ${titles.length} of ${RECORD.repos} projects`,
+        body: `${titles.length} matching projects: ${shown.join(', ')}${
           rest > 0 ? `, and ${rest} more` : ''
         }.`,
         actions: [{ kind: 'section', label: 'See projects', section: 'work' }],
@@ -298,7 +314,7 @@ export const search = (query: string): Answer => {
   return { query, entries: kept, hit: true };
 };
 
-export const SUGGESTED = ['Rust work?', 'Is he available?', 'AI projects', 'Where has he worked?'];
+export const SUGGESTED = ['Rust work?', 'Is he available?', 'AI projects', 'What is his process?', 'Where has he worked?'];
 
 /* --------------------------------------------------------------- self-check
    Smallest thing that fails if the matcher breaks. Dead-stripped from prod. */
@@ -311,6 +327,7 @@ if (import.meta.env.DEV) {
   expect('hire intent', search('how do i hire him').entries[0].id === 'intent/hire');
   expect('kortex → repo', search('kortex').entries.some((e) => e.id.startsWith('project/')));
   expect('cloudairy → exp', search('where does he work now').entries.some((e) => e.id === 'exp/cloudairy'));
+  expect('process', search('what is his process').entries[0].id === 'process/steps');
   expect('nonsense → miss', search('qwertyuiop zxcvbn').hit === false);
   // The topic word must beat the framing word, or this query returns the job
   // list with no Rust in it.

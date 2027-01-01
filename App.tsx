@@ -1,16 +1,13 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { ScrollProgress } from './components/motion';
 import { SiteProvider, useSite } from './hooks/useSite';
 import { Hero, Nav } from './sections/Hero';
-import { FeaturedWorks } from './sections/Work';
+import { Work } from './sections/Work';
+import { Process } from './sections/Process';
 import { Experience } from './sections/Experience';
 import { Services } from './sections/Services';
-import { Bands, Contact } from './sections/Closing';
-import projectsData from './data/projects.json';
-import type { Project } from './types';
-
-const PROJECTS = projectsData as Project[];
+import { Contact } from './sections/Contact';
+import { PROJECTS } from './lib/projects';
 
 // Overlays aren't on the first screen, so they load in their own chunk.
 const ProjectModal = lazy(() => import('./components/ProjectModal').then((m) => ({ default: m.ProjectModal })));
@@ -43,14 +40,13 @@ const Page: React.FC = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <ScrollProgress />
       <Nav />
       <main>
         <Hero />
-        <FeaturedWorks />
+        <Work />
+        <Process />
         <Experience />
         <Services />
-        <Bands />
         <Contact />
       </main>
 

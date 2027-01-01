@@ -1,10 +1,8 @@
 import {
-  Boxes, Briefcase, Download, HelpCircle, Home, Layers, Mail, Send, Terminal, Wrench,
+  Boxes, Briefcase, Download, HelpCircle, Home, Layers, ListChecks, Mail, Send, Terminal, Wrench,
 } from 'lucide-react';
-import type { Command, Project, SectionId } from '../types';
-import projectsData from '../data/projects.json';
-
-const PROJECTS = projectsData as Project[];
+import type { Command, SectionId } from '../types';
+import { PROJECTS } from './projects';
 
 export type CommandRun =
   | { kind: 'section'; section: SectionId }
@@ -17,9 +15,10 @@ export interface SiteCommand extends Command {
 
 const sectionCommands: SiteCommand[] = [
   { id: 'cmd/home', group: 'section', label: 'Intro', hint: 'top of page', icon: Home, keywords: ['about', 'bio', 'home', 'top'], run: { kind: 'section', section: 'home' } },
-  { id: 'cmd/work', group: 'section', label: 'Projects', hint: `${PROJECTS.length} repositories`, icon: Boxes, keywords: ['work', 'repos', 'github', 'code'], run: { kind: 'section', section: 'work' } },
+  { id: 'cmd/work', group: 'section', label: 'Projects', hint: `${PROJECTS.length} projects`, icon: Boxes, keywords: ['work', 'repos', 'github', 'code'], run: { kind: 'section', section: 'work' } },
+  { id: 'cmd/process', group: 'section', label: 'How I work', hint: 'from idea to delivery', icon: ListChecks, keywords: ['process', 'steps', 'workflow', 'method'], run: { kind: 'section', section: 'process' } },
   { id: 'cmd/experience', group: 'section', label: 'Experience', hint: 'past roles', icon: Briefcase, keywords: ['jobs', 'career', 'work history'], run: { kind: 'section', section: 'experience' } },
-  { id: 'cmd/services', group: 'section', label: 'Services', hint: 'what I build', icon: Wrench, keywords: ['capabilities', 'offer', 'help'], run: { kind: 'section', section: 'services' } },
+  { id: 'cmd/services', group: 'section', label: 'What I can help with', hint: 'services', icon: Wrench, keywords: ['capabilities', 'offer', 'help'], run: { kind: 'section', section: 'services' } },
   { id: 'cmd/stack', group: 'section', label: 'Stack', hint: 'tools and languages', icon: Layers, keywords: ['skills', 'tech', 'toolkit'], run: { kind: 'section', section: 'stack' } },
   { id: 'cmd/contact', group: 'section', label: 'Contact', hint: 'email and socials', icon: Mail, keywords: ['email', 'linkedin', 'reach', 'message'], run: { kind: 'section', section: 'contact' } },
 ];

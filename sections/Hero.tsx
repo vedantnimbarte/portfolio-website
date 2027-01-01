@@ -1,21 +1,20 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Search } from 'lucide-react';
-import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import type { SectionId } from '../types';
-import { EXPERIENCE_DATA, HERO_DATA, SKILLS_DATA, STATS } from '../constants';
+import { EXPERIENCE_DATA, HERO_DATA, STATS, YEARS } from '../constants';
+import github from '../data/github.json';
 import portrait from '../assets/profile.jpg';
-import { TechIcon } from '../components/TechIcon';
-import { GitHubOrbit } from '../components/GitHubOrbit';
-import { Marquee, Pill } from '../components/ui';
+import { Pill } from '../components/ui';
+import { EASE } from '../components/motion';
 import { goTo, useSite } from '../hooks/useSite';
-import { EASE, Words, useCinematic } from '../components/motion';
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
 const LINKS: { id: SectionId; label: string }[] = [
   { id: 'work', label: 'Work' },
+  { id: 'process', label: 'How I work' },
   { id: 'experience', label: 'Experience' },
-  { id: 'services', label: 'Services' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -47,41 +46,31 @@ export const Nav: React.FC = () => {
 
   return (
     <motion.header
-      animate={{ y: hidden ? '-130%' : '0%' }}
-      transition={{ duration: 0.45, ease: EASE }}
+      animate={{ y: hidden ? '-100%' : '0%' }}
+      transition={{ duration: 0.3, ease: EASE }}
       onFocusCapture={() => setHidden(false)}
-      className="fixed inset-x-0 top-3 z-[100] px-3"
+      className="fixed inset-x-0 top-0 z-[100] border-b border-line bg-navy"
     >
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full border border-white/10 bg-navy/65 pl-2 pr-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:pl-3">
+      <div className="shell flex h-16 items-center justify-between gap-4">
         <a href="#" onClick={jump('home')} className="flex items-center gap-3">
-          <img src={portrait} alt="" className="size-9 rounded-full object-cover ring-2 ring-sun" />
+          <img src={portrait} alt="" className="size-9 rounded-full object-cover" />
           <span className="leading-tight">
             <span className="block t-small font-semibold">{HERO_DATA.name}</span>
-            <span className="mt-0.5 inline-block rounded-full bg-blue px-2 py-px text-[10px] font-semibold">
-              Open to work
-            </span>
+            <span className="block text-xs text-mute">Open to work</span>
           </span>
         </a>
 
         <nav aria-label="Sections" className="hidden md:block">
-          <ul className="flex gap-1">
+          <ul className="flex gap-6">
             {LINKS.map((l) => (
               <li key={l.id}>
                 <a
                   href={`#${l.id}`}
                   onClick={jump(l.id)}
                   aria-current={current === l.id ? 'location' : undefined}
-                  className={`relative block rounded-full px-3.5 py-2 t-small transition-colors hover:text-ink ${current === l.id ? 'text-ink' : 'text-mute'}`}
+                  className={`block py-2 t-small transition-colors hover:text-ink ${current === l.id ? 'text-ink underline decoration-sun decoration-2 underline-offset-8' : 'text-mute'}`}
                 >
-                  {/* One marker that glides to whichever section you're in. */}
-                  {current === l.id && (
-                    <motion.span
-                      layoutId="nav-current"
-                      transition={{ type: 'spring', stiffness: 400, damping: 34 }}
-                      className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.07]"
-                    />
-                  )}
-                  <span className="relative">{l.label}</span>
+                  {l.label}
                 </a>
               </li>
             ))}
@@ -96,122 +85,53 @@ export const Nav: React.FC = () => {
             className="flex items-center gap-2 rounded-full border border-line p-2.5 t-small text-mute transition-colors hover:border-mute hover:text-ink lg:px-3 lg:py-2"
           >
             <Search size={15} aria-hidden />
-            <kbd className="hidden rounded bg-panel px-1.5 font-sans text-[11px] lg:inline">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
+            <kbd className="hidden font-sans text-[11px] lg:inline">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
           </button>
-          <Pill href="#contact" onClick={jump('contact')}>
-            Let&apos;s talk
-          </Pill>
+          <Pill href="#contact" onClick={jump('contact')}>Let&apos;s talk</Pill>
         </div>
       </div>
     </motion.header>
   );
 };
 
-const SKILLS = SKILLS_DATA.flatMap((c) => c.skills);
-const NOW = EXPERIENCE_DATA[0];
+const count = (v: number) => v.toLocaleString('en-US');
 const USERS = STATS.find((s) => s.label === 'Daily Users')?.value;
-// The headline already says "full stack", so the proof line keeps only rank.
-const SENIORITY = /^senior/i.test(NOW.role) ? 'Senior engineer' : 'Engineer';
 
-/* The page's orchestrated moment: the headline flips up word by word, then
-   the orbit sweeps in. Scrolling away tips the orbit back into the page. */
-export const Hero: React.FC = () => {
-  const ref = useRef<HTMLElement>(null);
-  const ok = useCinematic();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+const FACTS = [
+  { value: `${YEARS}`, label: 'years of experience' },
+  { value: USERS, label: `users a day at ${EXPERIENCE_DATA[0].company}` },
+  { value: count(github.mergedPullRequests), label: 'pull requests merged' },
+  { value: count(github.commits), label: 'public commits' },
+];
 
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -160]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0]);
-  const stageScale = useTransform(scrollYProgress, [0, 1], [1, 0.8]);
-  const stageOpacity = useTransform(scrollYProgress, [0.35, 0.95], [1, 0.15]);
-
-  // The orbit leans toward the cursor; scroll adds a backward tilt on top.
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 60, damping: 18 });
-  const sy = useSpring(my, { stiffness: 60, damping: 18 });
-  const scrollTilt = useTransform(scrollYProgress, [0, 1], [0, 32]);
-  const rotateX = useTransform([scrollTilt, sy], ([t, p]: number[]) => t - p * 8);
-  const rotateY = useTransform(sx, (v) => v * 10);
-
-  useEffect(() => {
-    if (!ok) return;
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
-      mx.set(e.clientX / window.innerWidth - 0.5);
-      my.set(e.clientY / window.innerHeight - 0.5);
-    };
-    window.addEventListener('pointermove', move);
-    return () => window.removeEventListener('pointermove', move);
-  }, [ok, mx, my]);
-
-  return (
-    <section id="home" ref={ref} className="relative pt-32 sm:pt-40">
-      {/* Blue haze behind the headline. */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[640px] bg-[radial-gradient(55%_60%_at_50%_0%,rgba(20,110,245,0.26),transparent)]" />
-
-      <motion.div style={ok ? { y: textY, opacity: textOpacity } : undefined} className="shell relative text-center">
-        <Words
-          as="h1"
-          onLoad
-          delay={0.15}
-          text="Full stack developer with a background in systems"
-          className="t-hero mx-auto max-w-4xl text-balance"
-        />
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EASE, delay: 0.75 }}
-          className="mx-auto mt-6 max-w-xl t-lead text-mute"
-        >
-          Cloud, AI and Rust, shipped to production.
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EASE, delay: 0.9 }}
-          className="mt-10"
-        >
-          <Pill href="#work" onClick={jump('work')}>
-            View my work
-          </Pill>
-          {/* Proof before the scroll: where now, and at what scale. */}
-          <p className="mt-6 flex items-center justify-center gap-2 t-small text-mute">
-            <span aria-hidden className="size-2 rounded-full bg-sun shadow-[0_0_12px_rgba(255,216,74,0.8)]" />
-            <span>
-              {SENIORITY} at <span className="font-semibold text-ink">{NOW.company}</span>
-              {USERS && <>, {USERS} users a day</>}
-            </span>
-          </p>
-        </motion.div>
-      </motion.div>
-
-      <div className="[perspective:1400px]">
-        <motion.div
-          style={ok ? { rotateX, rotateY, scale: stageScale, opacity: stageOpacity } : undefined}
-          className="origin-[50%_30%]"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, ease: EASE, delay: 0.5 }}
-          >
-            <GitHubOrbit />
-          </motion.div>
-        </motion.div>
+export const Hero: React.FC = () => (
+  <section id="home" className="shell pt-32 sm:pt-40">
+    <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
+      <div>
+        <h1 className="t-hero text-balance">Full stack developer with a background in systems</h1>
+        <p className="mt-6 max-w-xl t-lead text-mute">{HERO_DATA.intro}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Pill href="#work" onClick={jump('work')}>See my work</Pill>
+          <Pill href="#process" onClick={jump('process')} quiet>How I work</Pill>
+        </div>
       </div>
+      <img
+        src={portrait}
+        alt={`Illustrated portrait of ${HERO_DATA.name}`}
+        width={460}
+        height={460}
+        fetchPriority="high"
+        className="order-first w-32 rounded-3xl md:order-none md:w-full"
+      />
+    </div>
 
-      <div id="stack" className="mt-20 scroll-mt-20 border-y border-line/60 py-7">
-        <h2 className="sr-only">Stack</h2>
-        <Marquee seconds={60} gap="3.5rem">
-          {SKILLS.map((skill) => (
-            <span key={skill} className="flex items-center gap-2.5 whitespace-nowrap text-lg font-medium text-mute">
-              <TechIcon name={skill} size={20} />
-              {skill}
-            </span>
-          ))}
-        </Marquee>
-      </div>
-    </section>
-  );
-};
+    <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-y border-line py-8 md:grid-cols-4">
+      {FACTS.map((f) => (
+        <div key={f.label} className="flex flex-col-reverse justify-end">
+          <dt className="mt-1 t-small text-mute">{f.label}</dt>
+          <dd className="text-3xl font-bold tracking-tight tabular-nums">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+);

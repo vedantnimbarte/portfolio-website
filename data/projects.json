@@ -35,28 +35,28 @@
       {
         "name": "TypeScript",
         "color": "#3178c6",
-        "percent": 73.2
+        "percent": 72.4
       },
       {
         "name": "Rust",
         "color": "#dea584",
-        "percent": 25.8
+        "percent": 26.5
       },
       {
         "name": "Other",
         "color": "#8b949e",
-        "percent": 1
+        "percent": 1.1
       }
     ],
     "private": false,
-    "commits": 395,
+    "commits": 434,
     "forks": 0,
     "createdAt": "2026-05-15T13:06:34Z",
-    "pushedAt": "2026-11-11T13:40:41Z",
+    "pushedAt": "2026-11-29T08:22:06Z",
     "license": "MIT",
     "release": {
-      "tag": "v0.18.0",
-      "publishedAt": "2026-11-11T13:56:28Z"
+      "tag": "v0.19.0",
+      "publishedAt": "2026-11-29T08:34:25Z"
     },
     "category": "apps"
   },
@@ -98,35 +98,35 @@
       {
         "name": "Rust",
         "color": "#dea584",
-        "percent": 85.5
+        "percent": 86.5
       },
       {
         "name": "Cuda",
         "color": "#3A4E3A",
-        "percent": 12.7
+        "percent": 11.9
       },
       {
         "name": "Other",
         "color": "#8b949e",
-        "percent": 1.8
+        "percent": 1.7
       }
     ],
     "private": false,
-    "commits": 497,
+    "commits": 560,
     "forks": 0,
     "createdAt": "2026-07-02T11:28:03Z",
-    "pushedAt": "2026-11-12T18:31:23Z",
+    "pushedAt": "2026-11-24T12:41:46Z",
     "license": "Apache-2.0",
     "release": {
-      "tag": "v0.4.1",
-      "publishedAt": "2026-11-12T16:42:06Z"
+      "tag": "v0.5.2",
+      "publishedAt": "2026-11-23T10:04:33Z"
     },
     "category": "ai"
   },
   {
     "name": "Wingman",
     "title": "Wingman",
-    "description": "Multi-provider terminal coding agent in Rust — bring your own model   (Anthropic, OpenAI, Gemini, Ollama, OpenRouter)",
+    "description": "Multi-provider terminal coding agent in Rust — bring your own model (Anthropic, OpenAI, Gemini, Ollama, OpenRouter)",
     "tech": [
       "Rust",
       "TypeScript",
@@ -161,17 +161,17 @@
       {
         "name": "Rust",
         "color": "#dea584",
-        "percent": 87.5
+        "percent": 87.7
       },
       {
         "name": "TypeScript",
         "color": "#3178c6",
-        "percent": 9.5
+        "percent": 9.3
       },
       {
         "name": "CSS",
         "color": "#663399",
-        "percent": 2.6
+        "percent": 2.5
       },
       {
         "name": "Other",
@@ -180,10 +180,10 @@
       }
     ],
     "private": false,
-    "commits": 642,
+    "commits": 651,
     "forks": 1,
     "createdAt": "2026-05-26T12:46:45Z",
-    "pushedAt": "2026-11-13T23:47:04Z",
+    "pushedAt": "2026-12-25T23:43:10Z",
     "license": "Apache-2.0",
     "release": {
       "tag": "v0.5.0",
@@ -193,7 +193,7 @@
   },
   {
     "name": "kortex-memory",
-    "title": "Kortex Memory",
+    "title": "Kortex",
     "description": "Production-grade, multi-tenant memory layer for LLMs and AI coding agents (Claude Code, Codex, OpenCode). Plug it in via MCP and your agents get a shared, durable, scoped, access-controlled memory that survives across sessions and tools.",
     "tech": [
       "Python",
@@ -205,7 +205,7 @@
     ],
     "language": "Python",
     "stars": 1,
-    "updatedAt": "2026-11-07T11:05:31Z",
+    "updatedAt": "2027-01-01T15:21:01Z",
     "githubUrl": "https://github.com/vedantnimbarte/kortex-memory",
     "homepageUrl": null,
     "topics": [
@@ -240,10 +240,10 @@
       }
     ],
     "private": true,
-    "commits": 95,
+    "commits": 98,
     "forks": 0,
     "createdAt": "2026-05-08T13:34:38Z",
-    "pushedAt": "2026-08-30T12:34:05Z",
+    "pushedAt": "2027-01-01T15:21:01Z",
     "license": "Apache-2.0",
     "release": null,
     "category": "ai"
@@ -262,7 +262,7 @@
     ],
     "language": "Python",
     "stars": 1,
-    "updatedAt": "2026-11-07T13:08:47Z",
+    "updatedAt": "2026-11-28T12:45:25Z",
     "githubUrl": "https://github.com/vedantnimbarte/Aegis",
     "homepageUrl": null,
     "topics": [
@@ -280,12 +280,12 @@
       {
         "name": "Python",
         "color": "#3572A5",
-        "percent": 69.2
+        "percent": 68.3
       },
       {
         "name": "TypeScript",
         "color": "#3178c6",
-        "percent": 29.3
+        "percent": 30.2
       },
       {
         "name": "Other",
@@ -293,11 +293,11 @@
         "percent": 1.5
       }
     ],
-    "private": true,
-    "commits": 150,
+    "private": false,
+    "commits": 157,
     "forks": 0,
     "createdAt": "2026-07-03T12:14:40Z",
-    "pushedAt": "2026-11-07T13:08:42Z",
+    "pushedAt": "2026-11-20T14:48:36Z",
     "license": null,
     "release": null,
     "category": "ai"
@@ -315,8 +315,8 @@
       "css"
     ],
     "language": "Rust",
-    "stars": 2,
-    "updatedAt": "2026-10-19T17:28:46Z",
+    "stars": 3,
+    "updatedAt": "2026-11-28T07:24:06Z",
     "githubUrl": "https://github.com/vedantnimbarte/zero",
     "homepageUrl": "https://zero-two-mocha.vercel.app",
     "topics": [
@@ -364,7 +364,7 @@
   {
     "name": "clifi",
     "title": "CLIFi",
-    "description": "A terminal-native personal finance tracker written in Rust. Log expenses headlessly or via an   interactive wizard, import bank CSVs with rule-based auto-categorization, and browse a ratatui dashboard with vim-style navigation, a searchable/filterable ledger, and category spending charts. Local-first data stays in a JSON file, no cloud, no accounts",
+    "description": "A terminal-native personal finance tracker written in Rust. Log expenses headlessly or via an interactive wizard, import bank CSVs with rule-based auto-categorization, and browse a ratatui dashboard with vim-style navigation, a searchable/filterable ledger, and category spending charts. Local-first data stays in a JSON file, no cloud, no accounts",
     "tech": [
       "Rust",
       "budgeting",
@@ -414,7 +414,7 @@
   },
   {
     "name": "Echo",
-    "title": "Echo",
+    "title": "SayEcho",
     "description": "Echo is a privacy-first, cross-platform voice keyboard: press a hotkey, speak, and Echo transcribes your speech and types it into whatever app is focused. Transcription runs locally (Whisper) or via cloud providers (OpenAI, Groq, Deepgram) — your choice.",
     "tech": [
       "Rust",
@@ -578,31 +578,279 @@
       {
         "name": "Python",
         "color": "#3572A5",
-        "percent": 71.7
+        "percent": 75.6
       },
       {
         "name": "TypeScript",
         "color": "#3178c6",
-        "percent": 25.8
-      },
-      {
-        "name": "CSS",
-        "color": "#663399",
-        "percent": 1.1
+        "percent": 22.2
       },
       {
         "name": "Other",
         "color": "#8b949e",
-        "percent": 1.3
+        "percent": 2.2
       }
     ],
     "private": false,
-    "commits": 25,
+    "commits": 31,
     "forks": 0,
     "createdAt": "2026-06-02T11:24:33Z",
-    "pushedAt": "2026-09-13T18:19:11Z",
+    "pushedAt": "2026-11-19T16:39:09Z",
     "license": "MIT",
     "release": null,
     "category": "ai"
+  },
+  {
+    "name": "oprevia",
+    "title": "Oprevia",
+    "description": "An AI software factory that runs on your own machine. Give it a task and it plans the work, makes the changes in a container, runs the tests and a fresh AI review, then opens a pull request for you to approve.",
+    "tech": [
+      "TypeScript"
+    ],
+    "language": "TypeScript",
+    "stars": 0,
+    "updatedAt": "2027-01-01T15:40:14Z",
+    "githubUrl": "https://github.com/vedantnimbarte/oprevia",
+    "homepageUrl": null,
+    "topics": [],
+    "languages": [
+      {
+        "name": "TypeScript",
+        "color": "#3178c6",
+        "percent": 97.3
+      },
+      {
+        "name": "JavaScript",
+        "color": "#f1e05a",
+        "percent": 2.2
+      },
+      {
+        "name": "Other",
+        "color": "#8b949e",
+        "percent": 0.5
+      }
+    ],
+    "private": true,
+    "commits": 31,
+    "forks": 0,
+    "createdAt": "2027-01-01T06:12:33Z",
+    "pushedAt": "2027-01-01T15:40:14Z",
+    "license": "Apache-2.0",
+    "release": null,
+    "category": "ai"
+  },
+  {
+    "name": "IRA",
+    "title": "IRA",
+    "description": "Voice-first AI assistant in Rust. Wake word, full-duplex speech with barge-in, hybrid local/cloud inference. Currently the voice loop: openWakeWord to Silero VAD to Whisper to streaming Claude to Piper TTS.",
+    "tech": [
+      "Rust",
+      "Python",
+      "ai-assistant",
+      "anthropic",
+      "jarvis",
+      "llm"
+    ],
+    "language": "Rust",
+    "stars": 4,
+    "updatedAt": "2026-12-26T04:30:52Z",
+    "githubUrl": "https://github.com/vedantnimbarte/IRA",
+    "homepageUrl": null,
+    "topics": [
+      "ai-assistant",
+      "anthropic",
+      "jarvis",
+      "llm",
+      "onnx",
+      "openwakeword",
+      "piper-tts",
+      "real-time-audio",
+      "rust",
+      "silero-vad",
+      "speech-to-text",
+      "text-to-speech",
+      "voice-assistant",
+      "wake-word",
+      "whisper"
+    ],
+    "languages": [
+      {
+        "name": "Rust",
+        "color": "#dea584",
+        "percent": 98.2
+      },
+      {
+        "name": "Other",
+        "color": "#8b949e",
+        "percent": 1.8
+      }
+    ],
+    "private": false,
+    "commits": 96,
+    "forks": 0,
+    "createdAt": "2026-09-05T14:02:18Z",
+    "pushedAt": "2026-11-16T18:36:35Z",
+    "license": "MIT",
+    "release": {
+      "tag": "v0.5.0",
+      "publishedAt": "2026-11-10T16:05:08Z"
+    },
+    "category": "ai"
+  },
+  {
+    "name": "justdeploy",
+    "title": "JustDeploy",
+    "description": "Self-hosted PaaS on plain Docker: deploy apps, backends and databases from Git or templates",
+    "tech": [
+      "Rust",
+      "TypeScript"
+    ],
+    "language": "Rust",
+    "stars": 0,
+    "updatedAt": "2026-11-17T14:10:05Z",
+    "githubUrl": "https://github.com/vedantnimbarte/justdeploy",
+    "homepageUrl": null,
+    "topics": [],
+    "languages": [
+      {
+        "name": "Rust",
+        "color": "#dea584",
+        "percent": 62.6
+      },
+      {
+        "name": "TypeScript",
+        "color": "#3178c6",
+        "percent": 35.9
+      },
+      {
+        "name": "Other",
+        "color": "#8b949e",
+        "percent": 1.5
+      }
+    ],
+    "private": false,
+    "commits": 74,
+    "forks": 0,
+    "createdAt": "2026-11-17T13:55:35Z",
+    "pushedAt": "2026-11-25T13:21:25Z",
+    "license": "MIT",
+    "release": {
+      "tag": "v0.1.0",
+      "publishedAt": "2026-11-18T13:06:10Z"
+    },
+    "category": "systems"
+  },
+  {
+    "name": "mcp-gateway",
+    "title": "MCP Gateway",
+    "description": "One local daemon in front of all your MCP servers. Curated per-client toolsets, allow/deny policy, tool-drift detection, and an audit log. No database, three dependencies.",
+    "tech": [
+      "TypeScript",
+      "MDX",
+      "ai-agents",
+      "audit-log",
+      "developer-tools",
+      "gateway"
+    ],
+    "language": "TypeScript",
+    "stars": 1,
+    "updatedAt": "2026-11-08T05:57:36Z",
+    "githubUrl": "https://github.com/vedantnimbarte/mcp-gateway",
+    "homepageUrl": "https://mcp-gateway-blush-seven.vercel.app",
+    "topics": [
+      "ai-agents",
+      "audit-log",
+      "developer-tools",
+      "gateway",
+      "llm",
+      "mcp",
+      "model-context-protocol",
+      "proxy",
+      "typescript"
+    ],
+    "languages": [
+      {
+        "name": "TypeScript",
+        "color": "#3178c6",
+        "percent": 89.1
+      },
+      {
+        "name": "MDX",
+        "color": "#fcb32c",
+        "percent": 8.3
+      },
+      {
+        "name": "CSS",
+        "color": "#663399",
+        "percent": 2.5
+      }
+    ],
+    "private": false,
+    "commits": 49,
+    "forks": 0,
+    "createdAt": "2026-08-31T17:36:33Z",
+    "pushedAt": "2026-11-08T05:57:32Z",
+    "license": "MIT",
+    "release": null,
+    "category": "ai"
+  },
+  {
+    "name": "osprey-linux",
+    "title": "Osprey Linux",
+    "description": "A polished, mouse-first desktop on Debian 13: menu bar, Dock, Search, Overview and one-click themes, built on Hyprland and fast on modest hardware.",
+    "tech": [
+      "QML",
+      "Python",
+      "Lua"
+    ],
+    "language": "QML",
+    "stars": 0,
+    "updatedAt": "2026-12-01T07:01:15Z",
+    "githubUrl": "https://github.com/vedantnimbarte/osprey-linux",
+    "homepageUrl": "https://apex-website-gray.vercel.app/",
+    "topics": [],
+    "languages": [
+      {
+        "name": "QML",
+        "color": "#44a51c",
+        "percent": 55.6
+      },
+      {
+        "name": "Python",
+        "color": "#3572A5",
+        "percent": 21.4
+      },
+      {
+        "name": "Shell",
+        "color": "#89e051",
+        "percent": 16.8
+      },
+      {
+        "name": "Lua",
+        "color": "#000080",
+        "percent": 3.3
+      },
+      {
+        "name": "JavaScript",
+        "color": "#f1e05a",
+        "percent": 2.5
+      },
+      {
+        "name": "Other",
+        "color": "#8b949e",
+        "percent": 0.4
+      }
+    ],
+    "private": false,
+    "commits": 182,
+    "forks": 0,
+    "createdAt": "2026-11-27T17:24:35Z",
+    "pushedAt": "2026-12-14T12:42:23Z",
+    "license": "GPL-3.0",
+    "release": {
+      "tag": "v0.6",
+      "publishedAt": "2026-12-14T10:11:54Z"
+    },
+    "category": "systems"
   }
 ]

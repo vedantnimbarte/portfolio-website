@@ -53,7 +53,7 @@ export interface FeatureBlock {
 /* ------------------------------------------------------------------ sections */
 
 // Every in-page anchor the palette and the assistant can jump to.
-export type SectionId = 'home' | 'stack' | 'work' | 'experience' | 'services' | 'contact';
+export type SectionId = 'home' | 'work' | 'process' | 'stack' | 'experience' | 'services' | 'contact';
 
 /* ----------------------------------------------------------------- knowledge */
 

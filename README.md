@@ -1,11 +1,9 @@
 # Vedant Nimbarte — portfolio
 
-A single scrolling page on a deep navy ground: hero with a portrait ringed by
-GitHub achievement badges,
-featured GitHub projects, past roles, services, a three-step process,
-side projects, production numbers and a closing call to action. A floating
-chat answers questions about the work, and Cmd-K / Ctrl-K opens a palette
-that jumps to any section or project.
+One simple page on a deep navy ground: an intro, four projects told in full and
+the rest in a grid, how I work from requirement to delivery, past roles, what I
+can help with, and contact details. A floating chat answers questions about the
+work, and Cmd-K / Ctrl-K opens a palette that jumps to any section or project.
 
 React 19 + Vite + TypeScript + Tailwind v4. No backend, no API keys, no runtime
 network calls.
@@ -21,12 +19,12 @@ npm run preview
 
 ## How it is put together
 
-- `sections/` - the page, top to bottom: `Hero` (sticky nav, hero, stack
-  marquee), `Work` (featured grid, side projects), `Services` (role cards,
-  services bento, steps), `Closing` (numbers fan, bands, contact, footer).
-- `components/ProjectCover.tsx` - cover art for repos: a window, terminal or
-  chat mock chosen from the description. Drop a screenshot at
-  `assets/projects/<repo name>.jpg` (or png/webp) to use it instead.
+- `sections/` - the page, top to bottom: `Hero` (nav and intro), `Work`,
+  `Process`, `Experience`, `Services`, `Contact`.
+- `constants.ts` - all the writing: case studies (`CASES`), the steps
+  (`PROCESS`), tools, roles and contact details.
+- `components/Screenshot.tsx` - drop a picture at
+  `assets/projects/<repo name>.png` (or jpg/webp) and that project shows it.
 - `components/TechIcon.tsx` - brand marks from Simple Icons, with Lucide
   fallbacks for AWS and non-brand skills.
 - `components/Assistant.tsx` - the floating chat and the command palette.
@@ -41,15 +39,15 @@ npm run preview
 ## Data
 
 `data/projects.json` is a committed snapshot generated from GitHub, including each
-repo's language breakdown (sizes and GitHub's colours) for the work index bars:
+repo's language breakdown:
 
 ```
 npm run fetch:projects      # needs the gh CLI, authenticated
 ```
 
-`data/github.json` (achievements, past-year contributions, and all-time commit and
-pull request totals across public repos) and the badge images in `assets/github/`
-come from the public GitHub profile. Achievements have no API, so the script reads
+`data/github.json` (all-time commit and pull request totals across public repos,
+plus achievements and contributions, which the page no longer shows) and the badge
+images in `assets/github/` come from the public GitHub profile. Achievements have no API, so the script reads
 the profile page; the totals come from the search API:
 
 ```

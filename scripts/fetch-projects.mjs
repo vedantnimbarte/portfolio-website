@@ -2,25 +2,34 @@
 // Run locally after you push new work:  npm run fetch:projects
 // The output JSON is committed, so Vercel builds need no gh auth.
 //
-// Hand-picked / ordered. Add `title` to override the display name,
-// `blurb` to override an empty/weak GitHub description.
+// Hand-picked; the site sorts them by last push. Add `title` to override the
+// display name, `blurb` to fill in an empty GitHub description and `category`
+// when the guess is wrong.
+//
+// A repo the current login can't see (private ones, in the weekly workflow)
+// keeps the data already committed instead of failing the run.
 
 import { execFileSync } from 'node:child_process';
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const OWNER = 'vedantnimbarte';
 
 const FEATURED = [
+  { repo: 'oprevia', title: 'Oprevia' },
+  { repo: 'IRA' },
+  { repo: 'justdeploy', title: 'JustDeploy', category: 'systems' },
+  { repo: 'mcp-gateway', title: 'MCP Gateway', category: 'ai' },
+  { repo: 'osprey-linux', title: 'Osprey Linux', category: 'systems' },
   { repo: 'Arc' },
   { repo: 'dlm', title: 'DLM' },
   { repo: 'Wingman' },
-  { repo: 'kortex-memory', title: 'Kortex Memory' },
+  { repo: 'kortex-memory', title: 'Kortex' },
   { repo: 'Aegis' },
   { repo: 'zero', title: 'Zero' },
   { repo: 'clifi', title: 'CLIFi' },
-  { repo: 'Echo' },
+  { repo: 'Echo', title: 'SayEcho' },
   { repo: 'ROCm-Studio', title: 'ROCm Studio' },
   { repo: 'Arc-Data-Factory', title: 'Arc Data Factory' },
 ];
@@ -43,7 +52,7 @@ function categorize({ description }) {
   return 'systems';
 }
 
-function fetchRepo({ repo, title, blurb }) {
+function fetchRepo({ repo, title, blurb, category }) {
   const meta = JSON.parse(
     gh([
       'repo', 'view', `${OWNER}/${repo}`,
@@ -106,13 +115,25 @@ function fetchRepo({ repo, title, blurb }) {
       ? { tag: detail.latestRelease.tagName, publishedAt: detail.latestRelease.publishedAt }
       : null,
   };
-  project.category = categorize(project);
+  project.category = category ?? categorize(project);
   return project;
 }
 
 console.log(`Fetching ${FEATURED.length} repos from github.com/${OWNER} …`);
+const outDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'data');
+const outFile = resolve(outDir, 'projects.json');
+const saved = JSON.parse(readFileSync(outFile, 'utf8'));
+
 const projects = FEATURED.map((f) => {
-  const p = fetchRepo(f);
+  let p;
+  try {
+    p = fetchRepo(f);
+  } catch (e) {
+    p = saved.find((s) => s.name === f.repo && s.private);
+    if (!p) throw e;
+    console.log(`  - ${p.title}: not visible to this login, kept the saved data`);
+    return p;
+  }
   console.log(`  ✓ ${p.title} — ${p.stars}★ ${p.language ?? '—'} [${p.category}]`);
   return p;
 });
@@ -128,8 +149,6 @@ if (projects.length !== FEATURED.length) {
   throw new Error(`Expected ${FEATURED.length} projects, got ${projects.length}`);
 }
 
-const outDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'data');
 mkdirSync(outDir, { recursive: true });
-const outFile = resolve(outDir, 'projects.json');
 writeFileSync(outFile, JSON.stringify(projects, null, 2) + '\n');
 console.log(`Wrote ${projects.length} projects → ${outFile}`);

@@ -4,19 +4,12 @@ import { Cpu, Cloud, GitBranch } from 'lucide-react';
 export const HERO_DATA = {
   name: "Vedant Nimbarte",
   title: "Senior Full Stack Developer",
-  roles: ["Full Stack Developer", "AI & Systems Engineer", "Cloud Architect"],
   subtitle: "Architecting scalable cloud systems, building AI-native tools, and shipping high-performance software from the browser to the metal.",
+  intro: "I build web applications, AI tools and cloud systems, from the first conversation about what you need to running it in production.",
   location: "Surat, Gujarat, India",
   email: "vedantnimbarteofficial@gmail.com",
   github: "https://github.com/vedantnimbarte",
 };
-
-export const STATS: Stat[] = [
-  { label: "Years Exp.", value: "5+" },
-  { label: "Daily Users", value: "10k+" },
-  { label: "System Uptime", value: "99.9%" },
-  { label: "AI Ops/Mo", value: "50k+" },
-];
 
 export const EXPERIENCE_DATA: Experience[] = [
   {
@@ -68,6 +61,19 @@ export const EXPERIENCE_DATA: Experience[] = [
   }
 ];
 
+// Whole years since the first role began, so this never goes out of date.
+const [firstMonth, firstYear] = EXPERIENCE_DATA[EXPERIENCE_DATA.length - 1].period.split(' ');
+export const YEARS = Math.floor(
+  (Date.now() - new Date(`${firstMonth} 1, ${firstYear}`).getTime()) / (365.25 * 86_400_000)
+);
+
+export const STATS: Stat[] = [
+  { label: "Years Exp.", value: `${YEARS}` },
+  { label: "Daily Users", value: "10k+" },
+  { label: "System Uptime", value: "99.9%" },
+  { label: "AI Ops/Mo", value: "50k+" },
+];
+
 export const SKILLS_DATA: SkillCategory[] = [
   { title: "Languages", skills: ["TypeScript", "JavaScript", "Rust", "Python", "SQL"] },
   { title: "Frontend", skills: ["React", "Next.js", "SolidJS", "Tauri", "Tailwind CSS", "Three.js"] },
@@ -77,28 +83,77 @@ export const SKILLS_DATA: SkillCategory[] = [
   { title: "AI & Systems", skills: ["LLM Integration", "Inference Engines", "MCP", "System Design", "Performance Tuning"] },
 ];
 
-// Capabilities, shown in the services bento.
+// Shown as the "What I can help with" cards.
 export const CAPABILITIES: FeatureBlock[] = [
   {
-    title: "AI integration",
-    description: "Embedding LLMs and agentic workflows directly into production — from inference engines to MCP-based memory layers and multi-provider coding agents.",
+    title: "AI features and tools",
+    description: "Adding AI to a product you already have, or building a new tool around it: assistants, coding agents, memory for AI agents, and models that run on your own hardware.",
     icon: Cpu
   },
   {
     title: "Cloud architecture",
-    description: "Designing fault-tolerant systems on AWS and GCP with serverless patterns and managed services that scale without maintenance overhead.",
+    description: "Designing systems on AWS and GCP that keep working when one part fails, and that grow without constant maintenance.",
     icon: Cloud
   },
   {
     title: "DevOps and reliability",
-    description: "Automating the path to production with Docker/K8s CI/CD pipelines, with proactive monitoring and self-healing infrastructure that keeps services up.",
+    description: "Automated testing and releases with Docker, Kubernetes and CI/CD, with monitoring so problems are found early.",
     icon: GitBranch
   }
 ];
 
+// The projects told in full at the top of "My work". `name` matches
+// data/projects.json. Every claim comes from the project's own README.
+export const CASES = [
+  {
+    name: "Wingman",
+    title: "Wingman",
+    problem: "AI coding tools often say a task is done when the code doesn't even build.",
+    built: "A coding agent for the terminal. It reads code through the language server and a local search index, and works with many AI providers.",
+    decision: "It can't call a task done until the build, the affected tests and the code checks pass.",
+  },
+  {
+    name: "kortex-memory",
+    title: "Kortex",
+    problem: "AI coding agents forget everything between sessions, and can't share what they learned with each other.",
+    built: "A self-hosted memory that agents connect to through MCP, built on PostgreSQL with vector search.",
+    decision: "Each customer's data stays separate, and a custom check on every code change enforces it. When two memories disagree, Kortex shows both and never picks one silently.",
+  },
+  {
+    name: "Echo",
+    title: "SayEcho",
+    problem: "Typing is slow, and many voice typing tools send your speech to someone else's server.",
+    built: "A voice keyboard for the desktop. Press a hotkey, speak, and the text appears in whatever app you are using.",
+    decision: "Speech can be transcribed on your own computer. The cloud is a choice, not a requirement.",
+  },
+  {
+    name: "dlm",
+    title: "DLM",
+    problem: "Large AI models need more graphics memory than most people's computers have.",
+    built: "An engine in Rust that loads a model layer by layer, so it runs even when it doesn't fit in graphics memory.",
+    decision: "Loading this way is slow, and the documentation says so. For models that do fit, compressing them took a 1.5B model on a 4 GB card from 21–27 to 79–87 tokens per second.",
+  },
+];
+
+// Shown as "How I work", in order.
+export const PROCESS = [
+  { title: "Understand the requirement", text: "We start with what you need and why. I want to know the problem before I talk about technology." },
+  { title: "Research", text: "I study the topic, what already exists and which options fit." },
+  { title: "Agree on everything with you", text: "I come back with what I found and any open questions. We agree on what will be built before any code is written." },
+  { title: "Plan", text: "I turn the agreement into a written plan with AI, broken into small steps that can each be checked." },
+  { title: "Build", text: "My software factory, Oprevia, takes a task from the plan and does the work in a separate container, away from your live code." },
+  { title: "Check and deliver", text: "The project's tests run and a fresh AI session reviews the change. It then waits as a pull request until it is approved." },
+];
+
+export const WORKFLOW_TOOLS = [
+  { title: "Building with AI", text: "Claude Code for planning and writing code, Oprevia to run tasks from start to finish, and Wingman, my own coding agent." },
+  { title: "Code and checks", text: "Git and GitHub for every change, and GitHub Actions to run the tests automatically." },
+  { title: "Running it", text: "Docker so it runs the same everywhere, Neon for PostgreSQL databases, and Vercel for websites." },
+];
+
 // Narrative, indexed by lib/knowledge.ts for the assistant.
 export const ABOUT_PARAGRAPHS: string[] = [
-  "Vedant has 5+ years across the full software lifecycle: scalable web applications on the MERN stack, Python, and modern cloud platforms. His recent work has moved toward systems-level Rust, including inference engines, a browser written from scratch, and terminal-native tools.",
+  `Vedant has ${YEARS} years across the full software lifecycle: scalable web applications on the MERN stack, Python, and modern cloud platforms. His recent work has moved toward systems-level Rust, including inference engines, a browser written from scratch, and terminal-native tools.`,
   "His main focus is fault-tolerant architecture on AWS and GCP, and generative AI in production: LLM inference, agentic workflows and MCP-based memory layers. He optimizes for performance, security and long-term maintainability over feature count.",
 ];
 
