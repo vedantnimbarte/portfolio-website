@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 import { CASES } from './constants';
 
-const SITE = 'https://vedantnimbarte.com';
+const SITE = 'https://www.vedantnimbarte.com';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /** After a build: one HTML file per main project, with its own title and
